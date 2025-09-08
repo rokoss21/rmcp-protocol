@@ -1,22 +1,30 @@
 # RMCP Protocol
 
 [![Version](https://img.shields.io/badge/RMCP_Protocol-0.2.0--alpha-blue.svg)](https://github.com/rokoss21/rmcp-protocol)
-[![Engine](https://img.shields.io/badge/Prometheus_Engine-0.1.21--alpha-orange.svg)](https://github.com/rokoss21/rmcp-protocol)
+[![Engine](https://img.shields.io/badge/Facet_Engine-0.1.21--alpha-orange.svg)](https://github.com/rokoss21/rmcp-protocol)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-AGPLv3-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.113%2B-green.svg)](https://fastapi.tiangolo.com/)
 [![Test Coverage](https://img.shields.io/badge/coverage-89%25-brightgreen.svg)](docs/TESTING.md)
 
 > **Operating System for AI Ecosystems** - A modular platform that orchestrates MCP servers and AI agents for enterprise-grade autonomous task execution.
 
-**RMCP Protocol 0.2.0-alpha** introduces the first standardized communication layer for AI orchestration, powered by **Prometheus Engine 0.1.21-alpha** - an intelligent decision-making system that enables seamless coordination between tools, agents, and services in distributed AI environments.
+**RMCP Protocol 0.2.0-alpha** introduces the first standardized communication layer for AI orchestration, powered by **Facet Engine 0.1.21-alpha** - an intelligent decision-making system that enables seamless coordination between tools, agents, and services in distributed AI environments.
+
+### 🔤 **FACET Language Integration**
+RMCP is designed as a **complete AI orchestration ecosystem** that leverages **[FACET](https://github.com/rokoss21/FACET)** - a deterministic markup language for AI instructions and contracts. FACET serves as the **assembly language** of RMCP, providing:
+
+- **Structured Prompt Engineering**: Deterministic AI prompts with guaranteed JSON responses
+- **Contract-First Development**: Output schemas and validation for all AI interactions
+- **Data Transformation Pipeline**: Pure lenses for prompt preprocessing (`|> trim |> dedent |> limit(200)`)
+- **Configuration Management**: Structured, validated configurations with secret templating
 
 ## 🌟 Revolutionary Concept: AI Operating System
 
 RMCP represents a paradigm shift from traditional AI frameworks to a **true operating system for artificial intelligence ecosystems**. This groundbreaking platform transforms how enterprises deploy and manage AI at scale.
 
-### 🧠 Core Innovation: Prometheus Engine 0.1.21-alpha
-The heart of RMCP is the **Prometheus Engine** - an intelligent orchestration system that implements:
+### 🧠 Core Innovation: Facet Engine 0.1.21-alpha
+The heart of RMCP is the **Facet Engine** - an intelligent orchestration system that implements:
 
 - **Three-Stage Decision Funnel**: Sieve (filtering) → Compass (semantic matching) → Judge (decision making)
 - **Autonomous Resource Management**: Self-optimizing allocation of computational resources
@@ -67,7 +75,7 @@ RMCP is architected to evolve into a **comprehensive management platform** capab
 │            RMCP Protocol 0.2.0-alpha                │
 │         Universal AI Communication Layer             │
 ├─────────────────────────────────────────────────────┤
-│          Prometheus Engine 0.1.21-alpha             │
+│          Facet Engine 0.1.21-alpha             │
 │    Intelligent Decision Making & Orchestration       │
 ├─────────────────────────────────────────────────────┤
 │              FastAPI Gateway                         │
@@ -106,7 +114,7 @@ graph LR
 
 ### Core Components
 
-#### 🧠 **Prometheus Engine 0.1.21-alpha**
+#### 🧠 **Facet Engine 0.1.21-alpha**
 - **Sieve Module**: Ultra-fast keyword filtering (< 1ms response)
 - **Compass Module**: LLM-powered semantic analysis (2-5ms matching)  
 - **Judge Module**: Bayesian confidence scoring (5-200ms decision)
@@ -278,6 +286,46 @@ workflow = {
 
 # Execute with Riker's Brigade concept
 await client.execute_brigade(workflow)
+```
+
+### FACET-Powered Orchestration
+```python
+from rmcp import RMCPClient
+from facet import parser
+
+# Define orchestration using FACET language
+facet_doc = """
+@system(role="Data Analyst", version=1)
+  expertise: "Statistical analysis and reporting"
+  style: "Thorough, data-driven"
+
+@user
+  task: "Analyze sales performance"
+  dataset: "sales_2024.csv"
+  metrics: ["revenue", "conversion_rate", "customer_lifetime_value"]
+    |> dedent |> trim
+
+@output(format="json")
+  require: "Provide comprehensive analysis with visualizations"
+  schema: {
+    "type": "object",
+    "required": ["summary", "insights", "recommendations"],
+    "properties": {
+      "summary": {"type": "object"},
+      "insights": {"type": "array"},
+      "recommendations": {"type": "array"}
+    }
+  }
+"""
+
+# Parse FACET document
+parsed_request = parser.parse_facet(facet_doc)
+
+# Execute with RMCP orchestration
+client = RMCPClient(base_url="http://localhost:8000")
+result = await client.orchestrate_with_facet(parsed_request)
+
+print(f"Analysis completed with {result.confidence:.2%} confidence")
 ```
 
 ### Real-Time Monitoring
@@ -456,6 +504,7 @@ bandit -r rmcp/
 
 ### Protocol Compatibility
 - **MCP 2024-11**: Full Model Context Protocol support
+- **FACET Language**: Deterministic markup for AI instructions and contracts
 - **REST/HTTP**: Traditional API integration
 - **WebSocket**: Real-time orchestration streaming
 - **gRPC**: High-performance inter-agent communication
@@ -475,7 +524,7 @@ RMCP is positioned to become the **Linux of AI orchestration** - a universal pla
 ### Current Focus (2025)
 **Phase 1: Operating System Foundation**
 - ✅ RMCP Protocol 0.2.0-alpha: Universal AI communication standard
-- ✅ Prometheus Engine 0.1.21-alpha: Intelligent decision-making core
+- ✅ Facet Engine 0.1.21-alpha: Intelligent decision-making core
 - ✅ Modular architecture with hot-swappable components
 - ✅ MCP integration with automatic service discovery
 - 🔄 Plugin SDK for custom agent development
@@ -586,9 +635,9 @@ We're actively seeking contributions in these areas:
 ## 📄 License
 
 ```
-MIT License - see LICENSE file for details
+Apache License 2.0 - see LICENSE file for details
 
-Copyright (c) 2025 RMCP Development Team
+Copyright (c) 2025 Emil Rokossovskiy
 ```
 
 ---
@@ -619,27 +668,6 @@ Copyright (c) 2025 RMCP Development Team
 - **FastAPI & Python Ecosystem** - Robust framework and library ecosystem
 - **Enterprise Partners** - Real-world testing and validation
 
-## 📄 License
-
-```
-GNU AFFERO GENERAL PUBLIC LICENSE
-Version 3, 19 November 2007
-
-Copyright (c) 2025 Emil Rokossovskiy
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program. If not, see <https://www.gnu.org/licenses/>.
-```
 
 ---
 
