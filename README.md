@@ -1,13 +1,32 @@
-# RMCP Protocol
+<div align="center">
+  <img src="./assets/logo.png" alt="RMCP Protocol Logo" width="100%" style="max-width: 800px; margin-bottom: 20px;">
 
-[![Version](https://img.shields.io/badge/RMCP_Protocol-0.2.0--alpha-blue.svg)](https://github.com/rokoss21/rmcp-protocol)
-[![Engine](https://img.shields.io/badge/Facet_Engine-0.1.21--alpha-orange.svg)](https://github.com/rokoss21/rmcp-protocol)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.113%2B-green.svg)](https://fastapi.tiangolo.com/)
-[![Test Coverage](https://img.shields.io/badge/coverage-89%25-brightgreen.svg)](docs/TESTING.md)
+  <h1>RMCP Protocol</h1>
 
-> **Operating System for AI Ecosystems** - A modular platform that orchestrates MCP servers and AI agents for enterprise-grade autonomous task execution.
+  <p><strong>Operating System for AI Ecosystems</strong></p>
+  <p>A modular platform that orchestrates MCP servers and AI agents for enterprise-grade autonomous task execution.</p>
+
+  <p align="center">
+    <a href="https://github.com/rokoss21/rmcp-protocol">
+      <img src="https://img.shields.io/badge/RMCP_Protocol-0.2.0--alpha-blue.svg" alt="Version">
+    </a>
+    <a href="https://github.com/rokoss21/rmcp-protocol">
+      <img src="https://img.shields.io/badge/Facet_Engine-0.1.21--alpha-orange.svg" alt="Engine">
+    </a>
+    <a href="https://www.python.org/">
+      <img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="Python">
+    </a>
+    <a href="./LICENSE">
+      <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License">
+    </a>
+    <a href="https://fastapi.tiangolo.com/">
+      <img src="https://img.shields.io/badge/FastAPI-0.113%2B-green.svg" alt="FastAPI">
+    </a>
+    <img src="https://img.shields.io/badge/coverage-89%25-brightgreen.svg" alt="Test Coverage">
+  </p>
+</div>
+
+---
 
 **RMCP Protocol 0.2.0-alpha** introduces the first standardized communication layer for AI orchestration, powered by **Facet Engine 0.1.21-alpha** - an intelligent decision-making system that enables seamless coordination between tools, agents, and services in distributed AI environments.
 
