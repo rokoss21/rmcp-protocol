@@ -30,13 +30,19 @@
 
 **RMCP Protocol 0.2.0-alpha** introduces the first standardized communication layer for AI orchestration, powered by **Facet Engine 0.1.21-alpha** - an intelligent decision-making system that enables seamless coordination between tools, agents, and services in distributed AI environments.
 
-### 🔤 **FACET Language Integration**
-RMCP is designed as a **complete AI orchestration ecosystem** that leverages **[FACET](https://github.com/rokoss21/FACET)** - a deterministic markup language for AI instructions and contracts. FACET serves as the **assembly language** of RMCP, providing:
+### FACET integration
 
-- **Structured Prompt Engineering**: Deterministic AI prompts with guaranteed JSON responses
-- **Contract-First Development**: Output schemas and validation for all AI interactions
-- **Data Transformation Pipeline**: Pure lenses for prompt preprocessing (`|> trim |> dedent |> limit(200)`)
-- **Configuration Management**: Structured, validated configurations with secret templating
+RMCP coordinates agents and services. Its Facet Engine and the
+[legacy FACET tools](https://github.com/rokoss21/FACET) have their own
+versions. The orchestration examples below are not portable language
+examples for the [Rust compiler](https://github.com/rokoss21/facet-compiler#first-request).
+
+To evaluate FACET for a new integration, compile one request outside RMCP
+using [FACET 2.1.3 or the opt-in 2.2.0-alpha.11 preview](https://github.com/rokoss21/facet-standard).
+Inspect messages and tool schemas before connecting an adapter. Keep
+dispatch and authorization explicit: exposing a schema is not permission
+to call a tool. This repository does not automatically inherit the
+compiler's native ledger, replay or human approval features.
 
 ## 🌟 Revolutionary Concept: AI Operating System
 
